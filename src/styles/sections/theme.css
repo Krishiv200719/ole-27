@@ -1,0 +1,108 @@
+/* ===================== THEME ===================== */
+.theme {
+  background: var(--maroon);
+  color: var(--paper);
+  overflow: hidden;
+  padding-bottom: 0;
+  isolation: isolate;
+}
+.theme::before {
+  /* subtle block-print field */
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, rgba(237, 179, 51, 0.12) 1.4px, transparent 1.8px) 0 0 / 22px 22px;
+}
+.theme__ghost {
+  position: absolute; left: 50%; top: 2.5rem; transform: translateX(-50%);
+  z-index: -1;
+  font-family: var(--f-display); font-weight: 800; font-stretch: 75%;
+  font-size: 30vw; line-height: 0.8; white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(243, 233, 216, 0.12);
+  pointer-events: none; user-select: none;
+}
+.theme__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+}
+.theme__head { grid-column: 1 / -1; }
+.theme__title {
+  font-family: var(--f-display); font-weight: 800; font-stretch: 75%;
+  font-size: clamp(4rem, 17vw, 17rem);
+  line-height: 0.82; letter-spacing: -0.02em;
+}
+.theme__title-dyed {
+  --c: var(--rani);
+  background:
+    repeating-linear-gradient(-45deg, var(--rani) 0 22px, #f06aa0 22px 28px, var(--rani) 28px 46px, var(--haldi) 46px 52px, var(--kesari) 52px 62px, var(--haldi) 62px 66px) 0 0 / 200% 200%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0.03em 0.03em 0 var(--ink));
+  animation: dyeFlow 14s linear infinite;
+}
+.theme__gloss { display: flex; align-items: baseline; gap: 1.2rem; margin-top: 1rem; flex-wrap: wrap; }
+.theme__deva { font-family: var(--f-deva); font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); color: var(--haldi); line-height: 1.2; }
+.theme__gloss .mono { opacity: 0.75; }
+
+.theme__text {
+  grid-column: 1 / 7;
+  display: grid; gap: 1.1rem;
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  border-left: 3px solid var(--rani);
+  padding-left: clamp(1rem, 2vw, 1.8rem);
+}
+.theme__flag { color: var(--haldi); }
+
+.theme__collage {
+  grid-column: 7 / 13;
+  position: relative;
+  min-height: clamp(320px, 38vw, 520px);
+}
+.theme__photo {
+  position: absolute;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+  box-shadow: 8px 8px 0 var(--ink);
+  transition: transform 0.6s var(--ease), z-index 0s;
+  background: var(--maroon-2);
+}
+.theme__photo .media { height: 100%; }
+.theme__photo--1 { width: 52%; aspect-ratio: 3 / 4; left: 0; top: 0; transform: rotate(-4deg); border-radius: 999px 999px 10px 10px; }
+.theme__photo--2 { width: 46%; aspect-ratio: 1; right: 2%; top: 12%; transform: rotate(5deg); border-radius: 10px; z-index: 1; }
+.theme__photo--3 { width: 40%; aspect-ratio: 4 / 3; left: 34%; bottom: 0; transform: rotate(-2deg); border-radius: 10px; z-index: 2; }
+.theme__photo:hover { transform: rotate(0) scale(1.04); z-index: 3; }
+
+/* hanging dye strips */
+.dyes {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: clamp(220px, 28vw, 380px);
+  border-top: 10px solid var(--ink);
+  position: relative;
+}
+.dyes::before {
+  /* the bamboo/drying rod */
+  content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 10px;
+  background: repeating-linear-gradient(90deg, #8a6a3a 0 60px, #6d5129 60px 64px);
+  border-radius: 6px;
+}
+.dye {
+  position: relative;
+  transform-origin: top center;
+  border-left: 1px solid rgba(31, 21, 19, 0.35);
+  /* zig-zag hem */
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 14px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 14px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 22px 14px repeat-x;
+  animation: sway 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+  transition: filter 0.3s;
+}
+.dye:nth-child(even) { height: 86%; }
+.dye:hover { filter: saturate(1.25) brightness(1.06); }
+.dye__name {
+  position: absolute; left: 50%; top: 1rem; transform: translateX(-50%);
+  background: var(--paper); color: var(--ink);
+  padding: 0.25rem 0.55rem; border-radius: 3px; white-space: nowrap;
+  font-size: 0.62rem;
+}

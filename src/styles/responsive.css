@@ -1,0 +1,91 @@
+/* ===================== RESPONSIVE ===================== */
+
+/* ---------- laptops / small desktops ---------- */
+@media (max-width: 1100px) {
+  .contact__people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 860px) {
+  /* menu: drop the side fabric, show it as a top band */
+  .menu { grid-template-columns: 1fr; grid-template-rows: 14px 1fr; }
+  .menu__fabric { border-right: 0; border-bottom: 3px solid var(--ink); transform: translateY(-100%); }
+  .nav--open .menu__fabric { transform: none; }
+  .menu__photo { display: none; } /* top band is only 14px tall */
+  .menu__inner { justify-content: flex-start; padding-top: 5.5rem; }
+
+  /* hero stacks: record first, copy under */
+  .hero__stage { grid-template-columns: 1fr; text-align: center; padding-top: 1.5rem; }
+  .hero__copy { order: 0; }
+  .hero__sleeve-wrap { width: min(100%, 460px); }
+  .hero__cassette { margin-top: 1.2rem; }
+  .hero__booti--a { left: 6%; top: 2%; }
+  .hero__paisley { right: 8%; bottom: 30%; }
+  .hero__star { left: 6%; bottom: 26%; }
+
+  .about__head, .about__story, .about__figure { grid-column: 1 / -1; grid-row: auto; }
+  .about__figure { width: min(100%, 420px); justify-self: center; padding-top: 0; }
+  .about__milestones { grid-template-columns: 1fr; }
+  .about__milestones li + li { border-left: 0; border-top: 1.5px solid var(--ink); }
+
+  .theme__text, .theme__collage { grid-column: 1 / -1; }
+  .theme__collage { min-height: 0; aspect-ratio: 1 / 0.85; }
+  .dyes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dye__name { writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); padding: 0.5rem 0.2rem; }
+
+  .events__details { grid-template-columns: 1fr; }
+  .events__detail { padding: 1rem 0; }
+  .events__detail + .events__detail { border-left: 0; border-top: 1.5px solid var(--ink); padding-left: 0; }
+  .events__groups { grid-template-columns: 1fr; }
+  .events__groups:has(> .dept:only-child) .dept__list { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 0.2rem var(--gutter) 0.6rem; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; }
+
+  .contact__mail { grid-template-columns: 1fr; }
+  .contact__mail-label { padding-top: 0; }
+
+  .footer__grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .nav { padding-top: 0.8rem; }
+  .nav__brand-text { display: none; }
+  .nav__brand { padding: 0.25rem; }
+  .nav__toggle { height: 2.8rem; padding-left: 0.95rem; }
+
+  .hero { padding-top: calc(18px + 4.8rem); }
+  .hero__top { font-size: 0.6rem; }
+  .hero__sleeve-wrap { width: 100%; }
+  .hero__scroll { padding-bottom: 1.8rem; }
+
+  .editions__hint { display: none; }
+  .edition { flex-basis: 78vw; }
+
+  .gallery__head { grid-template-columns: 1fr; }
+  .gallery__note { justify-self: start; }
+  .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 42vw; }
+  .gallery__item--wide { grid-column: span 2; }
+  .gallery__zoom { transform: none; width: 2rem; height: 2rem; font-size: 0.9rem; }
+  .lightbox__media { height: 62vh; }
+  .lightbox__bar { flex-direction: column; align-items: stretch; }
+  .lightbox__cap { display: block; margin: 0.3rem 0 0; }
+  .lightbox__ctrl { justify-content: center; }
+
+  .ticket { grid-template-columns: 1.8rem 1fr auto; gap: 0.5rem; }
+  .ticket__cta { padding: 0.45rem 0.7rem; font-size: 0.62rem; }
+
+  .contact__people { grid-template-columns: 1fr; }
+  .person { min-height: 0; grid-template-columns: auto 1fr; align-items: center; column-gap: 1rem; }
+  .person__phone { grid-column: 1 / -1; }
+
+  .footer__nav ul { grid-template-columns: 1fr 1fr; }
+  .footer__brand { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- large screens ---------- */
+@media (min-width: 1600px) {
+  :root { --wrap: 1440px; }
+}

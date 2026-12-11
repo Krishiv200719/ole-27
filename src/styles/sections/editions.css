@@ -1,0 +1,83 @@
+/* ===================== EDITIONS ===================== */
+.editions { background: var(--paper-2); overflow: hidden; }
+.editions__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.editions__ctrl { display: flex; align-items: center; gap: 0.7rem; }
+.editions__hint { margin-right: 0.6rem; color: var(--ink-2); }
+
+.editions__track {
+  display: flex; gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1.5rem max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 2.5rem;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  scrollbar-width: thin;
+  scrollbar-color: var(--maroon) transparent;
+}
+.editions__track:focus-visible { outline-offset: -6px; }
+.edition {
+  flex: 0 0 clamp(260px, 30vw, 380px);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  position: relative;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(var(--r));
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.edition:hover { transform: rotate(0) translateY(-8px); box-shadow: 12px 16px 0 var(--ink); }
+.edition__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.edition__vinyl {
+  /* record peeking out of each sleeve */
+  position: absolute; right: -28%; top: -14%;
+  width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--paper) 0 9%, var(--c) 9% 26%, #141010 26.5%),
+    #141010;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  /* its own GPU layer, so the grooves turn as one image instead of repainting every frame */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  /* coming back: glides in fast and settles slowly */
+  transition:
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.edition__vinyl::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3px, rgba(255, 255, 255, 0.06) 3px 4px);
+  mask: radial-gradient(circle, transparent 27%, #000 27.5%);
+}
+/* on hover the record rolls out of the corner so the whole artwork shows:
+   it eases into the roll, and fades only once it is already on its way */
+.edition:hover .edition__vinyl {
+  transform: translate3d(48%, -48%, 0) rotate(110deg);
+  opacity: 0;
+  transition:
+    transform 0.95s cubic-bezier(0.5, 0, 0.15, 1),
+    opacity 0.55s cubic-bezier(0.4, 0, 0.9, 0.6) 0.28s;
+}
+
+.edition__body {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+}
+.edition__meta { display: flex; justify-content: space-between; margin-bottom: 0.4rem; color: var(--ink-2); }
+.edition__name {
+  font-family: var(--f-display); font-weight: 800; font-stretch: 75%;
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+  line-height: 0.9; text-transform: uppercase;
+  display: flex; flex-direction: column;
+}
+.edition__name span:nth-child(2) { color: var(--rani); }
+.edition__desc { margin-top: 0.6rem; font-size: 0.92rem; line-height: 1.4; }
+
+/* cards with edition artwork keep the sleeve size and the record:
+   the artwork fills the space above the paper label */
+.edition--art { display: flex; flex-direction: column; }
+.edition--art .edition__img { position: relative; inset: auto; flex: 1; min-height: 0; height: auto; }
+.edition--art .edition__body { position: relative; }
