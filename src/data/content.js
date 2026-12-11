@@ -108,7 +108,7 @@ export const editions = [
   { name: 'DOUBLE DECKER', year: 2022, description: null, image: '/images/editions/double-decker.webp', alt: 'OLÉ 2022 Double Decker logo between two red double-decker buses', color: '#C8282E', ink: '#FFF6EA', pattern: 'stripe' },
   { name: 'REWIND', year: 2021, description: null, image: '/images/editions/rewind.webp', alt: 'OLÉ Rewind logo, its letters filled with artwork from earlier editions', color: '#B3202E', ink: '#FFF6EA', pattern: 'halftone' },
   { name: 'MERAKI', year: 2020, description: null, image: '/images/editions/meraki.webp', alt: 'OLÉ Meraki logo on an ornate red, navy and cream card', color: '#E0337A', ink: '#FFF6EA', pattern: 'leheriya' },
-  { name: 'GULLY SE DILLI', lines: ['GULLY', 'SE DILLI'], year: 2019, description: null, image: '/images/editions/gully-se-dilli.webp', alt: 'A schoolboy holding up an OLÉ 2019 Gully se Dilli ticket', color: '#E86A2B', ink: '#1F1513', pattern: 'chevron' },
+  { name: 'GULLY SE DILLI', lines: ['GULLY', 'SE DILLI'], year: 2019, description: null, image: '/images/editions/gully-se-dilli-logo.webp', alt: 'OLÉ Gully se Dilli logo: a yellow and red number plate', color: '#E86A2B', ink: '#1F1513', pattern: 'chevron' },
   { name: 'KAALI PEELI', year: 2018, description: null, image: '/images/editions/kaali-peeli.webp', alt: 'OLÉ Kaali Peeli logo on a yellow number plate', color: '#F2C230', ink: '#1F1513', pattern: 'checks' },
 ];
 

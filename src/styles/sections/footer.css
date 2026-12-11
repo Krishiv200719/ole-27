@@ -31,6 +31,24 @@
 }
 .footer__top { text-decoration: none; }
 .footer__top:hover { color: var(--rani); }
-.footer__credit { flex-basis: 100%; text-align: center; font-size: 0.72rem; letter-spacing: 0.08em; }
-.footer__credit a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.footer__credit a:hover { color: var(--rani); }
+/* credit: the studio name is a haldi sticker in the site's ink-and-offset-shadow style */
+.footer__credit {
+  flex-basis: 100%; text-align: center;
+  font-size: 0.85rem; letter-spacing: 0.1em; color: var(--ink);
+}
+.footer__credit a {
+  display: inline-block; margin-left: 0.35em;
+  padding: 0.3em 0.6em 0.25em;
+  background: var(--haldi); color: var(--ink);
+  font-weight: 700; text-decoration: none;
+  border: 1.5px solid var(--ink); border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-2deg);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background-color 0.25s, color 0.25s;
+}
+.footer__credit a:hover,
+.footer__credit a:focus-visible {
+  background: var(--rani); color: var(--paper);
+  transform: rotate(0) translate(-1px, -2px);
+  box-shadow: 4px 5px 0 var(--ink);
+}
